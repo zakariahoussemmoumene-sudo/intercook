@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>InterCook — Apprenez la cuisine du monde</title>
+<meta name="description" content="Recettes authentiques et techniques guidées pour explorer les cultures du monde à travers la cuisine, pas à pas.">
+<style>
+:root{--bg:#fbf6ee;--card:#fff;--ink:#2a211b;--mute:#6f6258;--acc:#c2410c;--acc2:#fde6d3;--line:#eadfd0;--code:#1e1b18;--codeink:#f3e9dc;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17120e;--card:#221b15;--ink:#f3e9dc;--mute:#b2a394;--acc:#fb923c;--acc2:#3a2616;--line:#372d23;--code:#0d0a08;--codeink:#f3e9dc;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17120e;--card:#221b15;--ink:#f3e9dc;--mute:#b2a394;--acc:#fb923c;--acc2:#3a2616;--line:#372d23;--code:#0d0a08;--codeink:#f3e9dc;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Georgia,"Times New Roman",serif}
+h1,h2,h3{line-height:1.15;margin:0 0 .5em}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;height:56px}
+.logo{font-weight:700;font-size:1.2rem}.logo span{color:var(--acc)}
+nav{display:flex;gap:16px;margin-left:auto;overflow-x:auto;font:14px system-ui,sans-serif;white-space:nowrap}
+nav a:hover{color:var(--acc)}
+.btn{display:inline-block;background:var(--acc);color:#fff;border:0;border-radius:999px;padding:10px 20px;font:600 14px system-ui,sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.hero{padding:64px 0 40px;text-align:center}
+.kicker{font:600 12px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.hero h1{font-size:clamp(2rem,6vw,3.6rem);max-width:15em;margin:.3em auto}
+.hero p{max-width:36em;margin:0 auto 24px;color:var(--mute)}
+.badges{display:flex;gap:8px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+.badges span{background:var(--acc2);border-radius:999px;padding:4px 12px;font:13px system-ui,sans-serif}
+section{padding:40px 0}
+.sub{color:var(--mute);margin-bottom:24px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px;cursor:pointer;font:15px system-ui,sans-serif;color:var(--ink)}
+.chip small{display:block;color:var(--mute);font-size:12px}
+.chip.on{border-color:var(--acc);background:var(--acc2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.card .pic{height:120px;display:grid;place-items:center;font-size:3rem;background:var(--acc2)}
+.card .body{padding:16px}
+.tag{font:600 12px system-ui,sans-serif;color:var(--acc)}
+.card p{color:var(--mute);margin:.3em 0 0;font-size:15px}
+.mission{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.mission div{border-left:3px solid var(--acc);padding-left:14px}
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--mute);font:14px system-ui,sans-serif}
+.nl{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
+.nl input{flex:1;min-width:200px;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#src{position:fixed;inset:0;z-index:40;background:var(--code);color:var(--codeink);display:none;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+#src.open{display:flex}
+#src .bar{display:flex;gap:10px;align-items:center;padding:10px 16px;border-bottom:1px solid #3b332b;font:14px system-ui,sans-serif}
+#src .bar b{margin-right:auto}
+#src pre{flex:1;margin:0;padding:16px;overflow:auto;font:12.5px/1.55 ui-monospace,Menlo,Consolas,monospace;white-space:pre;tab-size:2}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#top">Inter<span>Cook</span></a>
+  <nav>
+    <a href="#cultures">Cultures</a><a href="#recettes">Recettes</a><a href="#techniques">Techniques</a><a href="#articles">Articles</a><a href="#ecole">L’école</a>
+  </nav>
+</div></header>
+
+<main id="top">
+<div class="wrap hero">
+  <div class="kicker">École de cuisine du monde</div>
+  <h1>Apprenez la cuisine du monde, chez vous.</h1>
+  <p>Des recettes authentiques et des techniques guidées, étape par étape, pour cuisiner les cultures du monde comme dans votre propre école de cuisine privée.</p>
+  <a class="btn" href="#recettes">Explorer les recettes</a> <a class="btn ghost" href="#techniques">Voir les techniques</a>
+  <div class="badges"><span>Pas à pas</span><span>Toutes cultures</span><span>Sans inscription</span></div>
+</div>
+
+<section id="cultures"><div class="wrap">
+  <h2>Choisissez une culture, découvrez ses saveurs.</h2>
+  <p class="sub">Chaque cuisine raconte une histoire. Sélectionnez une culture pour filtrer les recettes.</p>
+  <div class="chips" id="chips"></div>
+</div></section>
+
+<section id="recettes"><div class="wrap">
+  <h2>Des plats emblématiques pour voyager sans bouger.</h2>
+  <div class="grid" id="recipes"></div>
+</div></section>
+
+<section id="techniques"><div class="wrap">
+  <h2>Les gestes qui font toute la différence.</h2>
+  <div class="grid" id="lessons"></div>
+</div></section>
+
+<section id="articles"><div class="wrap">
+  <h2>Comprendre ce que l’on goûte.</h2>
+  <div class="grid" id="articlesGrid"></div>
+</div></section>
+
+<section id="ecole"><div class="wrap">
+  <div class="kicker">Notre mission</div>
+  <h2>La cuisine comme porte d’entrée vers les cultures.</h2>
+  <p class="sub">InterCook est né d’une idée simple : on comprend mieux un peuple en préparant ses plats.</p>
+  <div class="mission">
+    <div><h3>Le monde dans l’assiette</h3><p>Chaque recette est une porte ouverte sur une culture, ses ingrédients et ses traditions.</p></div>
+    <div><h3>Pas à pas, sans jargon</h3><p>Des indications claires et progressives, pour les débutants comme pour les curieux.</p></div>
+    <div><h3>Apprendre les gestes</h3><p>Les techniques de base expliquées une à une, pour cuisiner en autonomie.</p></div>
+    <div><h3>Le goût avant tout</h3><p>Des recettes fidèles à l’esprit des cuisines du monde, à adapter à votre cuisine.</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <b>InterCook</b> — Cuisinez le monde, une recette à la fois.
+  <div class="nl"><input id="mail" type="email" placeholder="Votre email" aria-label="Votre email"><button class="btn" id="sub">S’inscrire</button></div>
+  <div id="msg"></div>
+  © 2026 InterCook. Tous droits réservés.
+</div></footer>
+
+<button class="btn" id="fab">&lt;/&gt; Voir le code</button>
+<div id="src" role="dialog" aria-label="Code source">
+  <div class="bar"><b>intercook.html</b><button class="btn" id="copy">Copier</button><button class="btn ghost" id="close" style="color:#f3e9dc;border-color:#5a4f44">Fermer</button></div>
+  <pre id="code"></pre>
+</div>
+
+<script>
+// Capture the page's own source before any script changes the DOM
+var SOURCE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+
+var cultures = [
+  ["Italienne","Pâtes, antipasti et dolci"],["Japonaise","Ramen, umami et précision"],["Mexicaine","Tacos, épices et street food"],
+  ["Indienne","Currys, épices et naan"],["Marocaine","Tajines, couscous et épices"],["Thaïlandaise","Wok, équilibre et fraîcheur"],
+  ["Libanaise","Mezze, tahini et herbes"],["Française","Terroir, sauces et pâtisserie"],["Grecque","Moussaka, mezze et feta"],
+  ["Espagnole","Tapas, paella et safran"],["Turque","Grillades, mezze et baklava"],["Chinoise","Wok, vapeur et dim sum"]
+];
+var recipes = [
+  {t:"Nouilles sautées au wok",c:"Chinoise",e:"🍜",d:"Des nouilles chinoises sautées au wok avec légumes croquants et sauce soja, façon chow mein."},
+  {t:"Riz cantonais",c:"Chinoise",e:"🍚",d:"Le riz sauté cantonais aux œufs, petits pois, jambon et oignons verts, prêt en un clin d’œil."},
+  {t:"Baklava",c:"Turque",e:"🥮",d:"La pâtisserie turque feuilletée aux noix et pistaches, nappée d’un sirop au miel."}
+];
+var lessons = [
+  {t:"Réussir une pâte levée",l:"Avancé · 25 min",e:"🍞",d:"Levure, pétrissage et patience : trois conditions pour une pâte levée aérée."},
+  {t:"Mariner viandes et légumes",l:"Débutant · 10 min",e:"🥩",d:"Une bonne marinade attendrit, parfume et colore : les bons équilibres acide, gras et aromatique."},
+  {t:"Préparer un roux et lier une sauce",l:"Intermédiaire · 15 min",e:"🥣",d:"Parties égales de beurre et de farine, cuites juste ce qu’il faut."}
+];
+var articles = [
+  {t:"Le pain, mémoire des peuples",e:"🥖",d:"Du levain paysan à la baguette, le pain est mémoire et identité partagée."},
+  {t:"Café et thé : rituels du monde",e:"☕",d:"Un voyage à travers les rituels du café et du thé, du Maghreb à l’Éthiopie en passant par le Japon."},
+  {t:"Les marchés de nuit en Asie",e:"🏮",d:"Bangkok, Taipei, Hanoï : des lieux de vie où la cuisine se goûte dans la rue."}
+];
+var current = null;
+
+function card(o, tag){
+  return '<article class="card"><div class="pic">'+o.e+'</div><div class="body"><div class="tag">'+tag+'</div><h3>'+o.t+'</h3><p>'+o.d+'</p></div></article>';
+}
+function render(){
+  var list = recipes.filter(function(r){return !current || r.c===current});
+  document.getElementById('recipes').innerHTML = list.length
+    ? list.map(function(r){return card(r,r.c)}).join('')
+    : '<p class="sub">Pas encore de recette pour cette culture — bientôt !</p>';
+  document.getElementById('chips').innerHTML = cultures.map(function(c){
+    return '<button class="chip'+(current===c[0]?' on':'')+'" data-c="'+c[0]+'">'+c[0]+'<small>'+c[1]+'</small></button>';
+  }).join('');
+}
+document.getElementById('chips').addEventListener('click', function(e){
+  var b = e.target.closest('.chip'); if(!b) return;
+  current = current===b.dataset.c ? null : b.dataset.c; render();
+  document.getElementById('recettes').scrollIntoView();
+});
+document.getElementById('lessons').innerHTML = lessons.map(function(l){return card(l,l.l)}).join('');
+document.getElementById('articlesGrid').innerHTML = articles.map(function(a){return card(a,'Culture')}).join('');
+render();
+
+document.getElementById('sub').onclick = function(){
+  var v = document.getElementById('mail').value.trim();
+  document.getElementById('msg').textContent = /^\S+@\S+\.\S+$/.test(v) ? 'Merci ! Vous recevrez une recette chaque semaine.' : 'Merci de saisir un email valide.';
+};
+
+var src = document.getElementById('src');
+document.getElementById('code').textContent = SOURCE;
+document.getElementById('fab').onclick = function(){ src.classList.add('open'); };
+document.getElementById('close').onclick = function(){ src.classList.remove('open'); };
+document.getElementById('copy').onclick = function(){
+  var b = this;
+  try { navigator.clipboard.writeText(SOURCE).then(function(){ b.textContent='Copié ✓'; setTimeout(function(){b.textContent='Copier'},1500); }, function(){ b.textContent='Copie impossible'; }); }
+  catch(e){ b.textContent='Copie impossible'; }
+};
+</script>
+</body>
+</html>
